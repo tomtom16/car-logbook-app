@@ -17,8 +17,7 @@
                     <th>Mileage</th>
                     <th>Trip</th>
                     <th>Price</th>
-                    <th>Units</th>
-                    <th>Unit</th>
+                    <th>{{ entries[0].unit }}</th>
                     <th>Price per Unit</th>
                     <th>Comment</th>
                 </tr>
@@ -30,7 +29,6 @@
                     <td>{{ entry.trip | number : '1.1-1' }}</td>
                     <td>{{ !!entry.price && !!entry.price.total ? (entry.price.total | number : '1.2-2') : '' }}</td>
                     <td>{{ entry.units }}</td>
-                    <td>{{ entry.unit }}</td>
                     <td>{{ !!entry.price && !!entry.price.total ? (entry.price.perUnit) : '' }}</td>
                     <td>{{ entry.comment }}</td>
                 </tr>

@@ -45,6 +45,7 @@ export class DashboardComponent implements OnInit {
     currentMonthEntries: LogbookEntry[] = [];
     currentMonthDistance: number = 0;
     currentMonthLongestDistance: number = 0;
+    currentDay: number = 1;
     currentMonth: string;
     fuelEntries: LogbookFuelEntry[] = [];
     vehicleImage: Blob | undefined;
@@ -66,6 +67,7 @@ export class DashboardComponent implements OnInit {
     ) {
         let now = new Date();
         this.currentMonth = `${now.getMonth() + 1}/${now.getFullYear()}`
+        this.currentDay = now.getDate();
     }
 
     ngOnInit() {
@@ -242,4 +244,5 @@ export class DashboardComponent implements OnInit {
     }
 
     protected readonly CONSTANTS = APP_CONSTANTS;
+    protected readonly Date = Date;
 }

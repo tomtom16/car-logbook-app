@@ -37,6 +37,9 @@ export class ForgotPasswordComponent {
                 });
             },
             error: () => {
+                this.router.navigate([APP_CONSTANTS.ROUTES.FORGOT_PW.RESULT], {
+                    queryParams: { username: this.username }
+                });
                 this.cdr.detectChanges();
             },
         });

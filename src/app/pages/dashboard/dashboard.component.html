@@ -40,16 +40,24 @@
                             <div class="p-col-12 p-md-6">
                                 <table>
                                     <tr>
-                                        <td><strong>Number of entries:</strong></td>
+                                        <td><strong>Number of trips:</strong></td>
                                         <td>{{ currentMonthEntries.length }}</td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Distance covered:</strong></td>
+                                        <td><strong>Total Distance covered:</strong></td>
                                         <td>{{ currentMonthDistance.toFixed(1) }} km</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Longest single trip:</strong></td>
                                         <td>{{ currentMonthLongestDistance.toFixed(1) }} km</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Average distance per trip:</strong></td>
+                                        <td>{{ (currentMonthDistance / currentMonthEntries.length).toFixed(2) }} km</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Average distance per day:</strong></td>
+                                        <td>{{ (currentMonthDistance / currentDay).toFixed(2) }} km</td>
                                     </tr>
                                 </table>
                             </div>
