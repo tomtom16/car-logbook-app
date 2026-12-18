@@ -70,6 +70,8 @@ export class VehiclePickerComponent implements OnInit {
             error: () => {
                 this.error = 'Failed to load vehicles';
                 this.loading = false;
+                // the app is zoneless: without this the spinner stays and the error never shows
+                this.cdr.detectChanges();
             },
         });
     }
