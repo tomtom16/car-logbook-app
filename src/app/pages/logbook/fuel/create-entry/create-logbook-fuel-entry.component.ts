@@ -1,4 +1,4 @@
-import {Component, Inject, LOCALE_ID} from '@angular/core';
+import {ChangeDetectorRef, Component, Inject, LOCALE_ID} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
 
@@ -40,6 +40,7 @@ export class CreateLogbookFuelEntryComponent {
         private router: Router,
         private apiService: ApiService,
         private refreshService: UpdateService,
+        private cdr: ChangeDetectorRef,
         @Inject(LOCALE_ID) private locale: string
     ) {
         (Object.keys(LogbookFuelEntry.UnitEnum) as Array<keyof typeof LogbookFuelEntry.UnitEnum>).forEach(key => {
@@ -90,6 +91,7 @@ export class CreateLogbookFuelEntryComponent {
             },
             error: () => {
                 this.error = 'Error creating logbook fuel entry';
+                this.cdr.detectChanges();
             }
         });
     }

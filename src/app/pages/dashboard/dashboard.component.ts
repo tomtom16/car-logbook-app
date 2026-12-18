@@ -121,6 +121,7 @@ export class DashboardComponent implements OnInit {
                 this.loading = false;
                 this.error = 'Failed to load primary vehicle data';
                 console.log(this.error);
+                this.cdr.detectChanges();
             },
         });
     }

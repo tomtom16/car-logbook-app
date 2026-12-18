@@ -22,7 +22,7 @@ import {Subscription} from "rxjs";
 })
 export class ListLogbookFuelEntriesComponent implements OnInit {
     CONSTANTS = APP_CONSTANTS;
-    entries!: LogbookFuelEntry[];
+    entries: LogbookFuelEntry[] = [];
 
     error = '';
 
@@ -41,7 +41,7 @@ export class ListLogbookFuelEntriesComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.loadData();
+        // the lazy p-table requests the first page itself (onLazyLoad → pageChange)
 
         this.newLogbookFuelEntrySub = this.refreshService.newLogbookFuelEntryCreated$.subscribe(() => {
             this.loadData();

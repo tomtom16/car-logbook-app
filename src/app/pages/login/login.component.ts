@@ -33,7 +33,6 @@ export class LoginComponent {
     onLogin() {
         this.auth.login(this.username, this.password).subscribe({
             next: (res) => {
-                console.log(res);
                 this.auth.saveTokens(res.token, res.refreshToken);
                 this.auth.saveUsername(res.user.username);
                 this.router.navigate([APP_CONSTANTS.ROUTES.DASHBOARD]);

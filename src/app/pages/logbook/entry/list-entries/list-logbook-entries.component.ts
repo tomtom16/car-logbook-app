@@ -22,7 +22,7 @@ import {UpdateService} from "../../../../services/update.service";
 })
 export class ListLogbookEntriesComponent implements OnInit {
     CONSTANTS = APP_CONSTANTS;
-    entries!: LogbookEntry[];
+    entries: LogbookEntry[] = [];
 
     error = '';
 
@@ -40,7 +40,7 @@ export class ListLogbookEntriesComponent implements OnInit {
     ) {}
 
     ngOnInit(): void {
-        this.loadData();
+        // the lazy p-table requests the first page itself (onLazyLoad → pageChange)
 
         this.newLogbookEntrySub = this.refreshService.newLogbookEntryCreated$.subscribe(() => {
             this.loadData();

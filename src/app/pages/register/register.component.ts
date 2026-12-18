@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {ChangeDetectorRef, Component} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
 
@@ -27,13 +27,16 @@ export class RegisterComponent {
     constructor(
         private auth: AuthService,
         private router: Router,
+        private cdr: ChangeDetectorRef,
     ) {
     }
 
     onRegister() {
-        if (!this.username || !this.password || !! this.email) {
+        if (!this.username || !this.password || !this.email) {
             this.error = 'Missing credentials';
-        };
+            return;
+        }
+        this.error = '';
         this.auth.register(this.username, this.password, this.email).subscribe({
             next: (res) => {
                 console.log(res);
@@ -41,6 +44,7 @@ export class RegisterComponent {
             },
             error: () => {
                 this.error = 'Invalid credentials';
+                this.cdr.detectChanges();
             },
         });
     }

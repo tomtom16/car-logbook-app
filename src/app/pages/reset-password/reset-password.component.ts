@@ -55,6 +55,9 @@ export class ResetPasswordComponent implements OnInit {
                     this.cdr.detectChanges();
                 }
             })
+        } else {
+            this.loading = false;
+            this.error = 'Invalid token';
         }
     }
 

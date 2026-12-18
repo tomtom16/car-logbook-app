@@ -1,4 +1,4 @@
-import {Component, Inject, LOCALE_ID} from '@angular/core';
+import {ChangeDetectorRef, Component, Inject, LOCALE_ID} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {Router} from '@angular/router';
 
@@ -40,6 +40,7 @@ export class CreateVehicleComponent {
         private router: Router,
         private apiService: ApiService,
         private refreshService: UpdateService,
+        private cdr: ChangeDetectorRef,
         @Inject(LOCALE_ID) private locale: string
     ) {
         (Object.keys(Gasoline) as Array<keyof typeof Gasoline>).forEach(key => {
@@ -57,6 +58,12 @@ export class CreateVehicleComponent {
     }
 
     onCreate() {
+        if (!this.gasoline) {
+            this.error = 'Please select the gasoline';
+            return;
+        }
+        this.error = '';
+
         let power: VehiclePower | undefined = undefined;
         if (this.powerKw != null) {
             power = {kw: this.powerKw}
@@ -100,6 +107,7 @@ export class CreateVehicleComponent {
             },
             error: () => {
                 this.error = 'Error creating vehicle';
+                this.cdr.detectChanges();
             }
         });
     }

@@ -17,7 +17,7 @@
                     <th>Mileage</th>
                     <th>Trip</th>
                     <th>Price</th>
-                    <th>{{ entries[0].unit }}</th>
+                    <th>{{ entries[0]?.unit ?? 'Units' }}</th>
                     <th>Price per Unit</th>
                     <th>Comment</th>
                 </tr>

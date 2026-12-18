@@ -71,7 +71,7 @@ export class CreateLogbookEntryComponent implements OnInit {
         }
 
         let entryEndDate: string | undefined;
-        if (!!this.startDate) {
+        if (!!this.endDate) {
             entryEndDate = formatDate(this.endDate, 'yyyy-MM-ddTHH:mm:ssZ', this.locale);
         }
 
@@ -94,6 +94,7 @@ export class CreateLogbookEntryComponent implements OnInit {
             },
             error: () => {
                 this.error = 'Error creating logbook entry';
+                this.cdr.detectChanges();
             }
         });
     }

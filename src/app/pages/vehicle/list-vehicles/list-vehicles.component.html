@@ -22,7 +22,7 @@
                     <td>{{ vehicle.licensePlate }}</td>
                     <td>{{ vehicle.yearOfConstruction }}</td>
                     <td><p-badge value="{{ vehicle.gasoline }}" [severity]="badgeService.getSeverity(vehicle.gasoline)"></p-badge></td>
-                    <td>{{ vehicle.power.kw }} / {{ vehicle.power.hp }}</td>
+                    <td>{{ vehicle.power ? vehicle.power.kw + ' / ' + vehicle.power.hp : '' }}</td>
                     <td>{{ vehicle.currentAge }}</td>
                     <td>{{ vehicle.currentMileage }}</td>
                     <td>
