@@ -29,6 +29,17 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
                 isRefreshing = true;
 
                 return auth.refreshToken().pipe(
+                    // Only a failed refresh logs the user out. This handler sits before
+                    // switchMap, so errors from the retried request below pass through unchanged.
+                    catchError((err) => {
+                        isRefreshing = false;
+
+                        // ❌ Refresh failed → logout
+                        auth.logout();
+                        router.navigate([APP_CONSTANTS.ROUTES.HOME]);
+
+                        return throwError(() => err);
+                    }),
                     switchMap(() => {
                         isRefreshing = false;
 
@@ -41,15 +52,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
                         });
 
                         return next(retryReq);
-                    }),
-                    catchError((err) => {
-                        isRefreshing = false;
-
-                        // ❌ Refresh failed → logout
-                        auth.logout();
-                        router.navigate([APP_CONSTANTS.ROUTES.HOME]);
-
-                        return throwError(() => err);
                     }),
                 );
             }
