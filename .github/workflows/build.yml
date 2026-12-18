@@ -33,8 +33,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      #- name: Tests
-      #  run: npm test
+      - name: Tests
+        run: npm test
 
       - name: Build NPM Package
         run: npm run build
@@ -46,9 +46,11 @@ jobs:
           username: ${{ secrets.AZURE_ACR_USERNAME }}
           password: ${{ secrets.AZURE_ACR_PASSWORD }}
 
-      - name: Build and Push to ACR
-        uses: docker/build-push-action@v6
-        with:
-          push: true
-          tags: "wiensquareacr.azurecr.io/car-logbook-app:latest"
-          file: Dockerfile
+      # Disabled: the Azure container registry is currently not available.
+      # Remove the leading '#' from the lines below to reactivate the step.
+      #- name: Build and Push to ACR
+      #  uses: docker/build-push-action@v6
+      #  with:
+      #    push: true
+      #    tags: "wiensquareacr.azurecr.io/car-logbook-app:latest"
+      #    file: Dockerfile
