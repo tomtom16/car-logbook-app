@@ -1,16 +1,16 @@
 import {Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {
-    Configuration, ForgotPasswordRequest, ForgotService,
+    Configuration, ForgotPasswordRequest,
     LoginRequest,
-    LoginResponse,
+    TokenResponse,
     LoginService,
     RefreshRequest,
     RefreshService,
     RegisterRequest,
     RegisterResponse,
-    RegisterService, ResendResetPasswordEmailRequest, ResetPasswordRequest, ResetService, ValidatePasswordTokenRequest,
-} from '../api/auth';
+    RegisterService, ResendResetPasswordEmailRequest, ResetPasswordRequest, PasswordResetService, ValidatePasswordTokenRequest,
+} from '@app/api/auth';
 import {
     LogbookEntry, LogbookEntryResultList,
     LogbookFuelEntry, LogbookFuelEntryResultList,
@@ -32,8 +32,7 @@ export class ApiService {
     refreshService: RefreshService;
     registerService: RegisterService;
     vehicleService: VehicleService;
-    forgotPasswordService: ForgotService;
-    resetPasswordService: ResetService;
+    resetPasswordService: PasswordResetService;
 
     constructor(private http: HttpClient) {
         let configuration: Configuration = new Configuration({
@@ -59,13 +58,7 @@ export class ApiService {
             configuration
         );
 
-        this.forgotPasswordService = new ForgotService(
-            this.http,
-            environment.authServiceBaseUrl,
-            configuration
-        );
-
-        this.resetPasswordService = new ResetService(
+        this.resetPasswordService = new PasswordResetService(
             this.http,
             environment.authServiceBaseUrl,
             configuration
@@ -76,7 +69,7 @@ export class ApiService {
         this.vehicleService = new VehicleService(this.http, environment.carLogbookBaseUrl);
     }
 
-    login(username: string, password: string): Observable<LoginResponse> {
+    login(username: string, password: string): Observable<TokenResponse> {
         let request: LoginRequest = {username: username, password: password};
         return this.loginService.login(request);
     }
@@ -88,12 +81,12 @@ export class ApiService {
 
     forgotPw(username: string) {
         let request: ForgotPasswordRequest = {username: username, appUrl: environment.baseUrl + '/reset-password'};
-        return this.forgotPasswordService.createAndSendToken(request);
+        return this.resetPasswordService.createAndSendToken(request);
     }
 
     resendForgotPwMail(username: string) {
         let request: ResendResetPasswordEmailRequest = {username: username};
-        return this.forgotPasswordService.resendMail(request);
+        return this.resetPasswordService.resendMail(request);
     }
 
     resetPw(token: string, password: string) {
@@ -103,10 +96,10 @@ export class ApiService {
 
     validateForgotPwToken(token: string) {
         let request: ValidatePasswordTokenRequest = {token: token};
-        return this.forgotPasswordService.validateToken(request)
+        return this.resetPasswordService.validateToken(request)
     }
 
-    refresh(refreshToken: string): Observable<LoginResponse> {
+    refresh(refreshToken: string): Observable<TokenResponse> {
         let request: RefreshRequest = {refreshToken: refreshToken};
         return this.refreshService.refresh(request);
     }

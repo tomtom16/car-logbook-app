@@ -7,16 +7,13 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { UserResponse } from './userResponse';
 
 
-export interface ErrorResponse { 
-    /**
-     * the error code
-     */
-    errorCode?: string;
-    /**
-     * the errors message
-     */
-    message?: string;
+export interface TokenResponse { 
+    token: string;
+    refreshToken: string;
+    validUntil: string;
+    user: UserResponse;
 }
 

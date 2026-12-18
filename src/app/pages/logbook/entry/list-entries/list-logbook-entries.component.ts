@@ -64,7 +64,7 @@ export class ListLogbookEntriesComponent implements OnInit {
         const page = event.first / event.rows; // 0-based page index
         const limit = event.rows;
 
-        this.apiService.getLogbookEntriesPaginated(currentVehicleId, page, limit, 'endTime', SortDirection.Desc, undefined).subscribe({
+        this.apiService.getLogbookEntriesPaginated(currentVehicleId, page, limit, 'date', SortDirection.Desc, undefined).subscribe({
             next: (res) => {
                 if (!!res && !! res.entries) {
                     this.entries = res.entries;

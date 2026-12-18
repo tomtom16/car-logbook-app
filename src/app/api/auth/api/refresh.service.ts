@@ -17,11 +17,11 @@ import { Observable }                                        from 'rxjs';
 import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 
 // @ts-ignore
-import { ErrorResponse } from '../model/errorResponse';
-// @ts-ignore
-import { LoginResponse } from '../model/loginResponse';
+import { ProblemDetail } from '../model/problemDetail';
 // @ts-ignore
 import { RefreshRequest } from '../model/refreshRequest';
+// @ts-ignore
+import { TokenResponse } from '../model/tokenResponse';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -40,17 +40,20 @@ export class RefreshService extends BaseService {
     }
 
     /**
-     * Endpoint to refresh user tokens
+     * Refresh an access token using a refresh token
      * @endpoint post /api/v1/refresh
      * @param refreshRequest 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      * @param options additional options
      */
-    public refresh(refreshRequest?: RefreshRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<LoginResponse>;
-    public refresh(refreshRequest?: RefreshRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<LoginResponse>>;
-    public refresh(refreshRequest?: RefreshRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<LoginResponse>>;
-    public refresh(refreshRequest?: RefreshRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public refresh(refreshRequest: RefreshRequest, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<TokenResponse>;
+    public refresh(refreshRequest: RefreshRequest, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<TokenResponse>>;
+    public refresh(refreshRequest: RefreshRequest, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<TokenResponse>>;
+    public refresh(refreshRequest: RefreshRequest, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json' | 'application/problem+json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+        if (refreshRequest === null || refreshRequest === undefined) {
+            throw new Error('Required parameter refreshRequest was null or undefined when calling refresh.');
+        }
 
         let localVarHeaders = this.defaultHeaders;
 
@@ -72,9 +75,7 @@ export class RefreshService extends BaseService {
 
         // to determine the Content-Type header
         const consumes: string[] = [
-            'application/json',
-            'application/json; utf-8',
-            'application/json; charset=utf-8'
+            'application/json'
         ];
         const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
         if (httpContentTypeSelected !== undefined) {
@@ -94,7 +95,7 @@ export class RefreshService extends BaseService {
 
         let localVarPath = `/api/v1/refresh`;
         const { basePath, withCredentials } = this.configuration;
-        return this.httpClient.request<LoginResponse>('post', `${basePath}${localVarPath}`,
+        return this.httpClient.request<TokenResponse>('post', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: refreshRequest,

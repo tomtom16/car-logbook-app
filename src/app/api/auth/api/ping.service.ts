@@ -17,9 +17,9 @@ import { Observable }                                        from 'rxjs';
 import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 
 // @ts-ignore
-import { ErrorResponse } from '../model/errorResponse';
-// @ts-ignore
 import { PingResponse } from '../model/pingResponse';
+// @ts-ignore
+import { ProblemDetail } from '../model/problemDetail';
 
 // @ts-ignore
 import { BASE_PATH, COLLECTION_FORMATS }                     from '../variables';
@@ -38,7 +38,7 @@ export class PingService extends BaseService {
     }
 
     /**
-     * Protected ping endpoint
+     * Health-check endpoint for authenticated users
      * @endpoint get /api/v1/ping
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

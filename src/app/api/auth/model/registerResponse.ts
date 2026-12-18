@@ -11,10 +11,11 @@
 
 export interface RegisterResponse { 
     /**
-     * ID
+     * UUID identifier
      */
     id?: string;
     username?: string;
+    email?: string;
     createdAt?: string;
 }
 

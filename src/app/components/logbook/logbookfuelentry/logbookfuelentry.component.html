@@ -4,26 +4,32 @@
         <div class="grid">
 
             <div class="col-12">
-                <p><strong>Date:</strong> {{ data.date | date: CONSTANTS.MISC.DATEFORMAT_EXTENDED }}</p>
-                <p><strong>Mileage:</strong> {{ data.mileage }}</p>
-                <p><strong>Trip:</strong> {{ data.trip }}</p>
-                <p><strong>{{ data.unit }}:</strong> {{ data.units }}</p>
-                <p><strong>Price:</strong> {{ data.price?.total }}</p>
-                <p><strong>Comment:</strong> {{ data.comment }}</p>
-                <p><strong>Days since last refueling:</strong> {{ data.daysSinceLastRefuel }}</p>
+                <table>
+                    <tr><td><strong>Date:</strong></td><td>{{ data.date | date: CONSTANTS.MISC.DATEFORMAT_EXTENDED }}</td></tr>
+                    <tr><td><strong>Mileage:</strong></td><td>{{ data.mileage }}</td></tr>
+                    <tr><td><strong>Trip:</strong></td><td>{{ data.trip }}</td></tr>
+                    <tr><td><strong>{{ data.unit }}:</strong></td><td>{{ data.units }}</td></tr>
+                    <tr><td><strong>Price:</strong></td><td>{{ data.price?.total }}</td></tr>
+                    <tr><td><strong>Comment:</strong></td><td>{{ data.comment }}</td></tr>
+                    <tr><td><strong>Days since last refueling:</strong></td><td>{{ data.daysSinceLastRefuel }}</td></tr>
+                </table>
             </div>
 
             <div class="col-12">
                 <h3>Consumption</h3>
-                <p><strong>Average ({{ data.unit }}/100km):</strong> {{ data.averageConsumption?.per100km }}</p>
-                <p><strong>Average {{ data.unit }} per day:</strong> {{ data.averageConsumption?.perDay }}</p>
+                <table>
+                    <tr><td><strong>Average ({{ data.unit }}/100km):</strong></td><td>{{ data.averageConsumption?.per100km }}</td></tr>
+                    <tr><td><strong>Average {{ data.unit }} per day:</strong></td><td>{{ data.averageConsumption?.perDay }}</td></tr>
+                </table>
             </div>
 
             <div class="col-12">
                 <h3>Price</h3>
-                <p><strong>Price per {{ data.unit }}:</strong> {{ data.price?.perUnit }}</p>
-                <p><strong>Price per 100km:</strong> {{ data.price?.per100km }}</p>
-                <p><strong>Price per day:</strong> {{ data.price?.perDay }}</p>
+                <table>
+                    <tr><td><strong>Price per {{ data.unit }}:</strong></td><td>{{ data.price?.perUnit }}</td></tr>
+                    <tr><td><strong>Price per 100km:</strong></td><td>{{ data.price?.per100km }}</td></tr>
+                    <tr><td><strong>Price per day:</strong></td><td>{{ data.price?.perDay }}</td></tr>
+                </table>
             </div>
 
             <div class="col-12">

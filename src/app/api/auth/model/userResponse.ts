@@ -10,7 +10,11 @@
 
 
 export interface UserResponse { 
-    username?: string;
+    /**
+     * UUID identifier
+     */
     uid?: string;
+    username?: string;
+    email?: string;
 }
 

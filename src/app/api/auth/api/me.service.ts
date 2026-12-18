@@ -17,7 +17,7 @@ import { Observable }                                        from 'rxjs';
 import { OpenApiHttpParams, QueryParamStyle } from '../query.params';
 
 // @ts-ignore
-import { ErrorResponse } from '../model/errorResponse';
+import { ProblemDetail } from '../model/problemDetail';
 // @ts-ignore
 import { UserResponse } from '../model/userResponse';
 
@@ -38,7 +38,7 @@ export class MeService extends BaseService {
     }
 
     /**
-     * Protected who am I endpoint
+     * Return the currently authenticated user
      * @endpoint get /api/v1/me
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.

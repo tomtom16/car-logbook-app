@@ -129,7 +129,7 @@ export class DashboardComponent implements OnInit {
         let currentVehicleId = localStorage.getItem(APP_CONSTANTS.MISC.CURRENT_VEHICLE_ID);
 
         if (currentVehicleId != null) {
-            this.apiService.getLogbookEntriesForCurrentMonth(currentVehicleId, 0, 100, 'endTime', SortDirection.Desc, undefined).subscribe({
+            this.apiService.getLogbookEntriesForCurrentMonth(currentVehicleId, 0, 100, 'date', SortDirection.Desc, undefined).subscribe({
                 next: (res) => {
                     if (!!res && !!res.entries) {
                         this.currentMonthEntries = res.entries;

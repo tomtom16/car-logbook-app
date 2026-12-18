@@ -6,11 +6,10 @@ import {InputTextModule} from 'primeng/inputtext';
 import {ButtonModule} from 'primeng/button';
 import {CardModule} from 'primeng/card';
 
-import {AuthService} from '../../services/auth.service';
+import {AuthService} from '@app/services/auth.service';
 import {Message} from 'primeng/message';
 import {Password} from 'primeng/password';
-import {APP_CONSTANTS} from "../../app.constants";
-import {Image} from "primeng/image";
+import {APP_CONSTANTS} from "@app/app.constants";
 
 @Component({
     selector: 'app-login',
@@ -36,7 +35,7 @@ export class LoginComponent {
             next: (res) => {
                 console.log(res);
                 this.auth.saveTokens(res.token, res.refreshToken);
-                this.auth.saveUsername(res.username);
+                this.auth.saveUsername(res.user.username);
                 this.router.navigate([APP_CONSTANTS.ROUTES.DASHBOARD]);
             },
             error: () => {
