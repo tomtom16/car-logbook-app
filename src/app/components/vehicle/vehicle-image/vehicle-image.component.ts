@@ -4,6 +4,7 @@ import {Card} from "primeng/card";
 import {ButtonDirective} from "primeng/button";
 
 @Component({
+  host: {class: 'col-12 md:col-6 xl:col-4'},
   selector: "app-vehicle-image",
   imports: [CommonModule, Card, ButtonDirective],
   templateUrl: "./vehicle-image.component.html",

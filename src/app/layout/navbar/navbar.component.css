@@ -9,16 +9,21 @@
 
 .navbar {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
+  gap: 8px;
   padding: 10px 16px;
-  border-bottom: 1px solid #ddd;
-  background: white;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--p-content-border-color);
+  background: var(--p-content-background);
   transition: all 0.3s ease;
 }
 
 .collapse-vehicle-picker-wrapper {
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .collapse-vehicle-picker-wrapper.collapsed .collapse-button-wrapper {
@@ -27,26 +32,48 @@
 
 .collapse-button-wrapper {
   width: 270px;
+  flex-shrink: 0;
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .collapse-vehicle-picker-wrapper.collapsed .collapse-button-wrapper {
-    width: auto;
-  }
-
-  .collapse-button-wrapper {
-    width: auto;
-  }
+.vehicle-picker-wrapper {
+  min-width: 0;
 }
 
-.flex-grow-1 {
-  flex: 1;
+.p-toolbar-group-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: inline-flex;
 }
 
 .login-icon {
   width: auto;
   height: 50px;
   display: block;
-  overflow: hidden
+  overflow: hidden;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 8px;
+  }
+
+  .collapse-vehicle-picker-wrapper.collapsed .collapse-button-wrapper,
+  .collapse-button-wrapper {
+    width: auto;
+  }
+
+  .p-toolbar-group-center,
+  .username {
+    display: none;
+  }
+
+  /* icon-only logout button on small screens */
+  :host ::ng-deep .logout-button .p-button-label {
+    display: none;
+  }
 }

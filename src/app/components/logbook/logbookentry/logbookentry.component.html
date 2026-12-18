@@ -1,10 +1,10 @@
-<div class="p-col-12 p-md-4">
+<div class="h-full">
 
     <p-card header="Current Logbook Entry" class="logbook-entry-card">
 
-        <div class="p-grid p-align-start">
+        <div class="grid">
 
-            <div class="p-col-12 p-md-6">
+            <div class="col-12">
                 <p><strong>From date:</strong> {{ data.startDate | date: CONSTANTS.MISC.DATEFORMAT_EXTENDED }}</p>
                 <p><strong>To date:</strong> {{ data.endDate | date: CONSTANTS.MISC.DATEFORMAT_EXTENDED }}</p>
                 <p><strong>Mileage start:</strong> {{ data.kmStart }}</p>
@@ -12,12 +12,12 @@
                 <p><strong>Trip:</strong> {{ data.trip }}</p>
             </div>
 
-            <div class="p-col-12 p-md-6">
+            <div class="col-12">
                 <p><strong>Route:</strong> {{ data.route }}</p>
                 <p><strong>Comment:</strong> {{ data.comment }}</p>
             </div>
 
-            <div class="p-col-12 p-md-6">
+            <div class="col-12">
                 <p><a href="/logbook"><strong>More</strong></a></p>
             </div>
 

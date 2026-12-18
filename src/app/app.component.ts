@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PrimeNG } from 'primeng/config';
 import { RouterOutlet } from '@angular/router';
+import { ThemeService } from '@app/services/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -8,7 +9,8 @@ import { RouterOutlet } from '@angular/router';
   imports: [RouterOutlet],
 })
 export class AppComponent implements OnInit {
-  constructor(private primengConfig: PrimeNG) {}
+  // ThemeService is injected eagerly so the stored theme is applied on startup
+  constructor(private primengConfig: PrimeNG, private themeService: ThemeService) {}
 
   ngOnInit() {
     this.primengConfig.zIndex = {

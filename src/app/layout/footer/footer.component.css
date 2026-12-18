@@ -1,19 +1,16 @@
-.app-title {
-  margin: 0;
-}
-
-.username {
-  margin-right: 15px;
-  font-weight: 500;
-}
-
 .footer {
   display: flex;
   align-items: center;
   padding: 10px 16px;
-  border-bottom: 1px solid #ddd;
-  background: white;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--p-content-border-color);
+  background: var(--p-content-background);
   transition: all 0.3s ease;
+}
+
+.footer p {
+  margin: 0;
 }
 
 .footer a {
@@ -31,6 +28,8 @@
   .footer {
     flex-direction: column;
     gap: 5px;
+    padding: 8px;
+    font-size: 0.85rem;
     text-align: center;
   }
 }

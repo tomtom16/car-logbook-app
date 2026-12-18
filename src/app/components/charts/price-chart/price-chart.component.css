@@ -1,6 +1,5 @@
 .chart-card {
-    max-width: 600px;
-    margin: 20px auto;
+    height: 100%;
     font-family: Arial, sans-serif;
 }
 
@@ -9,5 +8,5 @@
 }
 
 .chart-card strong {
-    color: #333;
+    color: var(--p-text-color);
 }

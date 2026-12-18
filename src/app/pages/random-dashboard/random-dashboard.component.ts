@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, effect, inject, OnInit} from '@angular/core';
 
 import {ButtonModule} from 'primeng/button';
 import {CardModule} from 'primeng/card';
@@ -25,6 +25,7 @@ import {TagModule} from "primeng/tag";
 import {ProgressBarModule} from "primeng/progressbar";
 import {BadgeSeverity} from "../../services/badge.service";
 import {UIChart} from "primeng/chart";
+import {ThemeService} from "@app/services/theme.service";
 
 @Component({
     selector: 'app-random-dashboard',
@@ -57,6 +58,16 @@ export class RandomDashboardComponent {
     chartData: any;
     chartOptions: any;
 
+    private readonly themeService = inject(ThemeService);
+
+    constructor() {
+        // Re-style the chart (without regenerating data) whenever the theme is toggled
+        effect(() => {
+            this.themeService.theme();
+            this.chartOptions = this.buildChartOptions();
+        });
+    }
+
     ngOnInit() {
         this.initChart();
     }
@@ -75,10 +86,23 @@ export class RandomDashboardComponent {
                 }
             ]
         };
+    }
 
-        this.chartOptions = {
+    private buildChartOptions() {
+        const colors = this.themeService.chartColors();
+        return {
             responsive: true,
-            maintainAspectRatio: false
+            maintainAspectRatio: false,
+            datasets: {
+                line: {borderColor: colors.series, backgroundColor: colors.series}
+            },
+            plugins: {
+                legend: {labels: {color: colors.text}}
+            },
+            scales: {
+                x: {ticks: {color: colors.textMuted}, grid: {color: colors.grid}},
+                y: {ticks: {color: colors.textMuted}, grid: {color: colors.grid}}
+            }
         };
     }
 

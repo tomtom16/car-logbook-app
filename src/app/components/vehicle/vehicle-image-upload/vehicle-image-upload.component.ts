@@ -4,6 +4,7 @@ import {ButtonModule} from "primeng/button";
 import {Card} from "primeng/card";
 
 @Component({
+    host: {class: 'col-12 md:col-6 xl:col-4'},
     selector: "app-vehicle-image-upload",
     imports: [CommonModule, ButtonModule, Card],
     templateUrl: "./vehicle-image-upload.component.html",

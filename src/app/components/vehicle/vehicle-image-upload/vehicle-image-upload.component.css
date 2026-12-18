@@ -1,6 +1,5 @@
 .vehicle-image-upload-card {
-    max-width: 600px;
-    margin: 20px auto;
+    height: 100%;
     font-family: Arial, sans-serif;
 }
 
@@ -9,7 +8,7 @@
 }
 
 .vehicle-image-upload-card strong {
-    color: #333;
+    color: var(--p-text-color);
 }
 
 .vehicle-image-upload-card .image {
@@ -34,7 +33,7 @@
 .preview img {
     width: 100%;
     border-radius: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--p-content-border-color);
     position: relative;
     z-index: 1;
 }

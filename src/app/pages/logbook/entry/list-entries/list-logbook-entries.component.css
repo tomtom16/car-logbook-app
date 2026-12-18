@@ -24,7 +24,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  color: #444;
+  color: var(--p-text-color);
 }
 
 /* Ensure full width */
@@ -41,7 +41,7 @@
 
 /* Optional error fallback (if not using p-message) */
 .error {
-  color: #f44336;
+  color: var(--p-red-500);
 }
 
 /* Fix password alignment */
@@ -55,5 +55,5 @@
 
 /* Optional: slightly softer icons */
 .pi {
-  color: #6b7280; /* subtle gray */
+  color: var(--p-text-muted-color); /* subtle gray */
 }

@@ -1,4 +1,4 @@
-import {Component, Input, OnChanges} from "@angular/core";
+import {Component, effect, inject, Input, OnChanges, untracked} from "@angular/core";
 import {UIChart} from "primeng/chart";
 import {DatePipe} from "@angular/common";
 import {Card} from "primeng/card";
@@ -6,8 +6,10 @@ import {LogbookFuelEntry} from "@app/api/car-logbook";
 import {APP_CONSTANTS} from "@app/app.constants";
 import {Select} from "primeng/select";
 import {FormsModule} from "@angular/forms";
+import {ThemeService} from "@app/services/theme.service";
 
 @Component({
+    host: {class: 'col-12 md:col-6 xl:col-4'},
     selector: "app-consumption-chart",
     imports: [
         UIChart,
@@ -29,7 +31,18 @@ export class ConsumptionChartComponent implements OnChanges {
     entriesOptions: any;
     selectedEntriesOption: any;
 
+    private readonly themeService = inject(ThemeService);
+
     constructor(private datePipe: DatePipe) {
+        // Rebuild the chart with the new colors whenever the theme is toggled
+        effect(() => {
+            this.themeService.theme();
+            untracked(() => {
+                if (this.entries?.length && this.selectedEntriesOption) {
+                    this.setChartData();
+                }
+            });
+        });
     }
 
     ngOnChanges() {
@@ -50,6 +63,7 @@ export class ConsumptionChartComponent implements OnChanges {
 
     setChartData() {
         let unit = this.entries[0].unit;
+        const colors = this.themeService.chartColors();
 
         const sorted = [...this.entries].filter(e => !!e.averageConsumption && !!e.averageConsumption.per100km ).reverse();
 
@@ -74,40 +88,49 @@ export class ConsumptionChartComponent implements OnChanges {
                     data,
                     fill: false,
                     tension: 0.3,
-                    borderColor: '#3b82f6'
+                    borderColor: colors.series,
+                    backgroundColor: colors.series
                 },
                 {
                     label: 'Average',
                     data: Array(data.length).fill(avg),
-                    borderDash: [5, 5]
+                    borderDash: [5, 5],
+                    borderColor: colors.textMuted,
+                    backgroundColor: colors.textMuted,
+                    pointRadius: 0
                 }
-            ],
-            plugins: {
-                tooltip: {
-                    callbacks: {
-                        label: (ctx: any) => `${ctx.raw} ${unit}/100km`
-                    }
-                }
-            }
+            ]
         };
 
         this.chartOptions = {
             responsive: true,
             plugins: {
                 legend: {
-                    display: true
+                    display: true,
+                    labels: {color: colors.text}
+                },
+                tooltip: {
+                    callbacks: {
+                        label: (ctx: any) => `${ctx.raw} ${unit}/100km`
+                    }
                 }
             },
             scales: {
                 y: {
+                    ticks: {color: colors.textMuted},
+                    grid: {color: colors.grid},
                     title: {
                         display: true,
+                        color: colors.text,
                         text: `${unit}/100km`
                     }
                 },
                 x: {
+                    ticks: {color: colors.textMuted},
+                    grid: {color: colors.grid},
                     title: {
                         display: true,
+                        color: colors.text,
                         text: 'Date'
                     }
                 }

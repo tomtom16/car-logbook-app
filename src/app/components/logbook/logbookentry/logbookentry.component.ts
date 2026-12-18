@@ -6,6 +6,7 @@ import {DatePipe} from '@angular/common';
 import {APP_CONSTANTS} from "@app/app.constants";
 
 @Component({
+    host: {class: 'col-12 md:col-6 xl:col-4'},
     selector: 'app-logbookentry',
     imports: [Card, DatePipe],
     templateUrl: './logbookentry.component.html',

@@ -9,11 +9,12 @@ import {VehiclePickerComponent} from '@app/components/vehicle/vehicle-picker/veh
 import {SidebarService} from "@app/services/sidebar.service";
 import {APP_CONSTANTS} from "@app/app.constants";
 import {AsyncPipe} from "@angular/common";
+import {ThemeToggleComponent} from "@app/components/theme-toggle/theme-toggle.component";
 
 @Component({
     selector: 'app-navbar',
     standalone: true,
-    imports: [ToolbarModule, ButtonModule, VehiclePickerComponent, AsyncPipe],
+    imports: [ToolbarModule, ButtonModule, VehiclePickerComponent, AsyncPipe, ThemeToggleComponent],
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.css'],
 })

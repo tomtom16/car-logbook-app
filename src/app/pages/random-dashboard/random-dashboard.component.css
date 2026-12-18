@@ -18,12 +18,12 @@
 
 .stat-icon {
     font-size: 2rem;
-    color: var(--primary-color);
+    color: var(--p-primary-color);
 }
 
 .stat-title {
     font-size: 0.9rem;
-    color: #777;
+    color: var(--p-text-muted-color);
 }
 
 /* ACTIVITY LIST */
@@ -37,11 +37,11 @@
     display: flex;
     justify-content: space-between;
     padding: 0.5rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--p-content-border-color);
 }
 
 .activity-list small {
-    color: #888;
+    color: var(--p-text-muted-color);
 }
 
 /* UTIL */
@@ -54,7 +54,7 @@
 }
 
 .muted {
-    color: #666;
+    color: var(--p-text-muted-color);
 }
 
 .chart-container {

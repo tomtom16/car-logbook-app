@@ -10,7 +10,7 @@
 }
 
 .dashboard-card strong {
-    color: #333;
+    color: var(--p-text-color);
 }
 
 .logbook-entry-card {
@@ -24,5 +24,12 @@
 }
 
 .logbook-entry-card strong {
-    color: #333;
+    color: var(--p-text-color);
+}
+
+/* Cards placed inside the dashboard grid fill their cell */
+.col-12 > .logbook-entry-card {
+    max-width: none;
+    margin: 0;
+    height: 100%;
 }

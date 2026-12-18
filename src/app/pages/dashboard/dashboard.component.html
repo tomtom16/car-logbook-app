@@ -17,7 +17,7 @@
     <!-- Data -->
     @if (!loading && !error && currentVehicle) {
 
-        <div class="p-grid p-m-3 p-justify-center">
+        <div class="grid mt-3 align-items-stretch">
 
 
             <app-vehicle-details
@@ -31,13 +31,13 @@
             }
 
             @if (!!currentMonthEntries && currentMonthEntries.length > 0) {
-                <div class="p-col-12 p-md-4">
+                <div class="col-12 md:col-6 xl:col-4">
 
                     <p-card header="Current Month Logbook Entries ({{ currentMonth }})" class="logbook-entry-card">
 
-                        <div class="p-grid p-align-start">
+                        <div class="grid">
 
-                            <div class="p-col-12 p-md-6">
+                            <div class="col-12">
                                 <table>
                                     <tr>
                                         <td><strong>Number of trips:</strong></td>
@@ -62,7 +62,7 @@
                                 </table>
                             </div>
 
-                            <div class="p-col-12 p-md-6">
+                            <div class="col-12">
                                 <p><a href="/logbook"><strong>Details</strong></a></p>
                             </div>
 
@@ -94,10 +94,10 @@
     }
 
     @if (noVehiclesYet) {
-        <div class="p-col-12 p-md-4">
+        <div>
             <p-card header="No vehicles yet!" class="logbook-entry-card">
-                <div class="p-grid p-align-start">
-                    <div class="p-col-12 p-md-6">
+                <div class="grid">
+                    <div class="col-12">
                         <p>You don't have any vehicles in your profile yet. Create your first vehicle <a
                                 href="/vehicle/create">here</a>
                         </p>

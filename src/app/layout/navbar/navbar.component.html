@@ -33,11 +33,14 @@
     <!-- Right side -->
     <div class="p-toolbar-group-end">
 
+        <app-theme-toggle class="theme-toggle"/>
+
         @if (username) {
             <span class="username">{{ username }}</span>
         }
 
         <p-button
+                class="logout-button"
                 label="Logout"
                 icon="pi pi-sign-out"
                 (onClick)="logout()">

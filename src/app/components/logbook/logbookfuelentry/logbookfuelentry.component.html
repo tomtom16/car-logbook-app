@@ -1,9 +1,9 @@
-<div class="p-col-12 p-md-4">
+<div class="h-full">
     <p-card header="Current Logbook Fuel Entry" class="logbook-fuel-entry-card">
 
-        <div class="p-grid">
+        <div class="grid">
 
-            <div class="p-col-12 p-md-6">
+            <div class="col-12">
                 <p><strong>Date:</strong> {{ data.date | date: CONSTANTS.MISC.DATEFORMAT_EXTENDED }}</p>
                 <p><strong>Mileage:</strong> {{ data.mileage }}</p>
                 <p><strong>Trip:</strong> {{ data.trip }}</p>
@@ -13,20 +13,20 @@
                 <p><strong>Days since last refueling:</strong> {{ data.daysSinceLastRefuel }}</p>
             </div>
 
-            <div class="p-col-12 p-md-6">
+            <div class="col-12">
                 <h3>Consumption</h3>
                 <p><strong>Average ({{ data.unit }}/100km):</strong> {{ data.averageConsumption?.per100km }}</p>
                 <p><strong>Average {{ data.unit }} per day:</strong> {{ data.averageConsumption?.perDay }}</p>
             </div>
 
-            <div class="p-col-12 p-md-6">
+            <div class="col-12">
                 <h3>Price</h3>
                 <p><strong>Price per {{ data.unit }}:</strong> {{ data.price?.perUnit }}</p>
                 <p><strong>Price per 100km:</strong> {{ data.price?.per100km }}</p>
                 <p><strong>Price per day:</strong> {{ data.price?.perDay }}</p>
             </div>
 
-            <div class="p-col-12 p-md-6">
+            <div class="col-12">
                 <p><a href="/logbook/fuel"><strong>More</strong></a></p>
             </div>
 

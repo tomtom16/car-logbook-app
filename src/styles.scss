@@ -1,13 +1,24 @@
 @import "primeicons/primeicons.css";
 @import 'primeflex/primeflex.css';
 
-body{
-    height: 100vh;
-    display: block;
-    justify-content: center;
-    align-items: center;
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
     font-family: Arial, sans-serif;
+    color: var(--p-text-color);
 
     /* subtle gradient background */
-    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2) fixed;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+html.app-dark body {
+    background: linear-gradient(135deg, #0b1120, #1e293b) fixed;
+}
+
+a {
+    color: var(--p-primary-color);
 }

@@ -1,6 +1,5 @@
 .vehicle-card {
-  max-width: 600px;
-  margin: 20px auto;
+  height: 100%;
   font-family: Arial, sans-serif;
 }
 
@@ -9,5 +8,5 @@
 }
 
 .vehicle-card strong {
-  color: #333;
+  color: var(--p-text-color);
 }
