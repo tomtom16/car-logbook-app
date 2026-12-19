@@ -14,12 +14,13 @@ import {ApiService} from "../../../services/api.service";
 import {UpdateService} from "../../../services/update.service";
 import {Checkbox} from "primeng/checkbox";
 import {Badge} from "primeng/badge";
+import {Message} from "primeng/message";
 import {BadgeService, BadgeSeverity} from "../../../services/badge.service";
 
 @Component({
     selector: 'app-login',
     standalone: true,
-    imports: [FormsModule, InputTextModule, ButtonModule, CardModule, DatePickerModule, TableModule, Checkbox, Badge],
+    imports: [FormsModule, InputTextModule, ButtonModule, CardModule, DatePickerModule, TableModule, Checkbox, Badge, Message],
     templateUrl: './list-vehicles.component.html',
     styleUrls: ['./list-vehicles.component.css'],
 })
@@ -56,7 +57,8 @@ export class ListVehiclesComponent implements OnInit {
                 this.cdr.detectChanges();
             },
             error: () => {
-                this.error = 'Error loading logbook entries';
+                this.error = 'Failed to load vehicles';
+                this.cdr.detectChanges();
             }
         });
     }

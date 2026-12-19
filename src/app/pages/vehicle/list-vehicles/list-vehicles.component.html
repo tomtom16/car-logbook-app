@@ -1,6 +1,10 @@
 <div class="vehicles-list-wrapper">
 
     <p-card class="vehicles-list-card">
+
+        @if (error) {
+            <p-message severity="error" text="{{ error }}" styleClass="mb-3"></p-message>
+        }
         <p-table [value]="vehicles" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template #header>
                 <tr>

@@ -64,6 +64,19 @@ describe('ListVehiclesComponent', () => {
         expect(rows()).toHaveLength(2);
     });
 
+    it('shows an error when the vehicles cannot be loaded', async () => {
+        api.getVehicles.last.fail();
+        await fixture.whenStable();
+
+        expect(text(el.querySelector('p-message'))).toBe('Failed to load vehicles');
+    });
+
+    it('shows no error when the vehicles load', async () => {
+        await respond([skoda]);
+
+        expect(el.querySelector('p-message')).toBeNull();
+    });
+
     it('shows a vehicle without power data', async () => {
         await respond([{...skoda, power: undefined}]);
 
